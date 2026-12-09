@@ -1,0 +1,4 @@
+dist 
+.env
+.gitignore
+node_modules
