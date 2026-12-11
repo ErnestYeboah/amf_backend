@@ -39,11 +39,18 @@ export const FavoriteSchema = z.object({
   product_id: z.uuid(uuidErrorMessage("product_id")),
 });
 
+export const HistorySchema = FavoriteSchema;
 export type Favorite = z.infer<typeof FavoriteSchema> & {
   id: number;
   added_by: string;
   created_at: Date | string | null;
   updated_at: Date | string | null;
+};
+export type History = z.infer<typeof HistorySchema> & {
+  id: number;
+  added_by: string;
+  created_at: Date | string;
+  updated_at: Date | string;
 };
 
 export const CartSchema = z.object({
